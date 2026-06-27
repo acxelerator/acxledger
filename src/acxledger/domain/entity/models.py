@@ -50,7 +50,7 @@ from uuid import UUID, uuid4
 
 from pydantic import BaseModel, ConfigDict, Field
 
-from acxledger.domain.enums import (
+from acxledger.domain.entity.enums import (
     AccountType,
     EntrySide,
     TransactionKind,

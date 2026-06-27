@@ -8,13 +8,17 @@ from acxledger.domain import (
     Entry,
     EntryId,
     EntrySide,
+    Journal,
     LedgerModel,
+    Reconciliation,
     Snapshot,
     Transaction,
     TransactionId,
     TransactionKind,
     TransactionSource,
+    account_balance,
     is_balanced,
+    reconcile,
 )
 
 __all__ = [
@@ -25,11 +29,15 @@ __all__ = [
     "Entry",
     "EntryId",
     "EntrySide",
+    "Journal",
     "LedgerModel",
+    "Reconciliation",
     "Snapshot",
     "Transaction",
     "TransactionId",
     "TransactionKind",
     "TransactionSource",
+    "account_balance",
     "is_balanced",
+    "reconcile",
 ]

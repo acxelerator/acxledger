@@ -30,6 +30,21 @@ class AccountType(StrEnum):
     REVENUE = "revenue"  # 収益: 給与・売上など
     EXPENSE = "expense"  # 費用: 食費・家賃・光熱費など
 
+    def normal_side(self) -> EntrySide:
+        """この勘定科目の normal balance（増加する側）を返すドメインルール。
+
+        資産・費用は借方、負債・純資産・収益は貸方で増える（EntrySide の docstring 参照）。
+
+        Examples
+        --------
+        >>> AccountType.ASSET.normal_side()
+        <EntrySide.DEBIT: 'debit'>
+        >>> AccountType.LIABILITY.normal_side()
+        <EntrySide.CREDIT: 'credit'>
+        """
+        debit_normal = (AccountType.ASSET, AccountType.EXPENSE)
+        return EntrySide.DEBIT if self in debit_normal else EntrySide.CREDIT
+
 
 class EntrySide(StrEnum):
     """仕訳明細の記入側。Entry.side に利用する。

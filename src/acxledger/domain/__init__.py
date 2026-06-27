@@ -1,23 +1,24 @@
-"""ドメイン層: acxledger の中核となる型と不変条件。"""
+"""ドメイン層: ドメインオブジェクト（entity）とドメインサービス（service）。"""
 
-from acxledger.domain.enums import (
-    AccountType,
-    EntrySide,
-    TransactionKind,
-    TransactionSource,
-)
-from acxledger.domain.models import (
+from acxledger.domain.entity import (
     Account,
     AccountId,
+    AccountType,
     Amount,
     Entry,
     EntryId,
+    EntrySide,
+    Journal,
     LedgerModel,
+    Reconciliation,
     Snapshot,
     Transaction,
     TransactionId,
+    TransactionKind,
+    TransactionSource,
     is_balanced,
 )
+from acxledger.domain.service import account_balance, reconcile
 
 __all__ = [
     "Account",
@@ -27,11 +28,15 @@ __all__ = [
     "Entry",
     "EntryId",
     "EntrySide",
+    "Journal",
     "LedgerModel",
+    "Reconciliation",
     "Snapshot",
     "Transaction",
     "TransactionId",
     "TransactionKind",
     "TransactionSource",
+    "account_balance",
     "is_balanced",
+    "reconcile",
 ]
