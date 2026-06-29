@@ -6,24 +6,30 @@ authors = [
     { name = "gsy0911", email = "yoshiki0911@gmail.com" }
 ]
 requires-python = ">=3.13"
+# コアはフレームワーク / DB 非依存。pydantic のみ必須。
 dependencies = [
-    "alembic>=1.18.4",
     "pydantic>=2.13.4",
-    "sqlalchemy>=2.0",
 ]
+
+[project.optional-dependencies]
+# SQLAlchemy リポジトリ実装（acxledger.infrastructure.db）を使うとき
+sqlalchemy = ["sqlalchemy>=2.0"]
+# マイグレーションを自前で扱うとき（migrations/ は配布物に含めない）
+alembic = ["alembic>=1.18.4"]
+# FastAPI ルータ（acxledger.api。今後追加）を使うとき
+fastapi = ["fastapi>=0.110"]
 
 [build-system]
 requires = ["uv_build>=0.11.24,<0.12.0"]
 build-backend = "uv_build"
 
 [tool.ruff]
-# Alembic が自動生成するマイグレーションは lint 対象外にする。
-extend-exclude = ["src/acxledger/infrastructure/db/migrations"]
+# Alembic 関連（パッケージ外）は lint 対象外にする。
+extend-exclude = ["migrations"]
 
 [tool.pytest.ini_options]
 # テストに加え、各モジュールの docstring 例（doctest）も実行して陳腐化を検知する。
-# migrations/env.py は import 時に alembic 文脈を要するため doctest 収集から除外する。
-addopts = "--doctest-modules --ignore=src/acxledger/infrastructure/db/migrations"
+addopts = "--doctest-modules"
 testpaths = ["src", "tests"]
 
 [dependency-groups]
@@ -31,4 +37,6 @@ dev = [
     "mypy>=2.1.0",
     "pytest>=9.1.1",
     "ruff>=0.15.18",
+    # 開発・テストでは extras 込みで動かす（sqlalchemy 実装と alembic 実行のため）。
+    "acxledger[sqlalchemy,alembic,fastapi]",
 ]
