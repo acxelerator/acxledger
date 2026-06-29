@@ -7,16 +7,23 @@ authors = [
 ]
 requires-python = ">=3.13"
 dependencies = [
+    "alembic>=1.18.4",
     "pydantic>=2.13.4",
+    "sqlalchemy>=2.0",
 ]
 
 [build-system]
 requires = ["uv_build>=0.11.24,<0.12.0"]
 build-backend = "uv_build"
 
+[tool.ruff]
+# Alembic が自動生成するマイグレーションは lint 対象外にする。
+extend-exclude = ["src/acxledger/infrastructure/db/migrations"]
+
 [tool.pytest.ini_options]
 # テストに加え、各モジュールの docstring 例（doctest）も実行して陳腐化を検知する。
-addopts = "--doctest-modules"
+# migrations/env.py は import 時に alembic 文脈を要するため doctest 収集から除外する。
+addopts = "--doctest-modules --ignore=src/acxledger/infrastructure/db/migrations"
 testpaths = ["src", "tests"]
 
 [dependency-groups]

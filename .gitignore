@@ -8,3 +8,8 @@ __pycache__/
 
 # uv / venv
 .venv/
+
+# SQLite databases
+*.db
+*.sqlite
+*.sqlite3
