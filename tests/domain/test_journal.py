@@ -36,11 +36,24 @@ def test_salary_compound_journal_is_valid() -> None:
     journal = Journal(
         transaction=tx,
         entries=[
-            Entry(transaction_id=tx.id, account_id=bank, side=d, amount=Decimal("240000")),
-            Entry(transaction_id=tx.id, account_id=i_tax, side=d, amount=Decimal("10000")),
-            Entry(transaction_id=tx.id, account_id=r_tax, side=d, amount=Decimal("20000")),
-            Entry(transaction_id=tx.id, account_id=ins, side=d, amount=Decimal("30000")),
-            Entry(transaction_id=tx.id, account_id=salary, side=c, amount=Decimal("300000")),
+            Entry(
+                transaction_id=tx.id, account_id=bank, side=d, amount=Decimal("240000")
+            ),
+            Entry(
+                transaction_id=tx.id, account_id=i_tax, side=d, amount=Decimal("10000")
+            ),
+            Entry(
+                transaction_id=tx.id, account_id=r_tax, side=d, amount=Decimal("20000")
+            ),
+            Entry(
+                transaction_id=tx.id, account_id=ins, side=d, amount=Decimal("30000")
+            ),
+            Entry(
+                transaction_id=tx.id,
+                account_id=salary,
+                side=c,
+                amount=Decimal("300000"),
+            ),
         ],
     )
     assert len(journal.entries) == 5
@@ -52,8 +65,18 @@ def test_unbalanced_journal_rejected() -> None:
         Journal(
             transaction=tx,
             entries=[
-                Entry(transaction_id=tx.id, account_id=uuid4(), side=EntrySide.DEBIT, amount=Decimal("100")),
-                Entry(transaction_id=tx.id, account_id=uuid4(), side=EntrySide.CREDIT, amount=Decimal("1")),
+                Entry(
+                    transaction_id=tx.id,
+                    account_id=uuid4(),
+                    side=EntrySide.DEBIT,
+                    amount=Decimal("100"),
+                ),
+                Entry(
+                    transaction_id=tx.id,
+                    account_id=uuid4(),
+                    side=EntrySide.CREDIT,
+                    amount=Decimal("1"),
+                ),
             ],
         )
 
@@ -64,7 +87,12 @@ def test_single_entry_rejected() -> None:
         Journal(
             transaction=tx,
             entries=[
-                Entry(transaction_id=tx.id, account_id=uuid4(), side=EntrySide.DEBIT, amount=Decimal("100")),
+                Entry(
+                    transaction_id=tx.id,
+                    account_id=uuid4(),
+                    side=EntrySide.DEBIT,
+                    amount=Decimal("100"),
+                ),
             ],
         )
 
@@ -76,7 +104,17 @@ def test_mismatched_transaction_id_rejected() -> None:
         Journal(
             transaction=tx,
             entries=[
-                Entry(transaction_id=tx.id, account_id=uuid4(), side=EntrySide.DEBIT, amount=Decimal("100")),
-                Entry(transaction_id=other_tx_id, account_id=uuid4(), side=EntrySide.CREDIT, amount=Decimal("100")),
+                Entry(
+                    transaction_id=tx.id,
+                    account_id=uuid4(),
+                    side=EntrySide.DEBIT,
+                    amount=Decimal("100"),
+                ),
+                Entry(
+                    transaction_id=other_tx_id,
+                    account_id=uuid4(),
+                    side=EntrySide.CREDIT,
+                    amount=Decimal("100"),
+                ),
             ],
         )

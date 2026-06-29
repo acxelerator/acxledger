@@ -28,7 +28,9 @@ class DecimalText(TypeDecorator[Decimal]):
     def process_bind_param(self, value: Decimal | None, dialect: Dialect) -> str | None:
         return None if value is None else str(value)
 
-    def process_result_value(self, value: str | None, dialect: Dialect) -> Decimal | None:
+    def process_result_value(
+        self, value: str | None, dialect: Dialect
+    ) -> Decimal | None:
         return None if value is None else Decimal(value)
 
 

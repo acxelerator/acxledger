@@ -65,15 +65,27 @@ def _salary_journal(bank: Account, salary: Account) -> Journal:
     return Journal(
         transaction=tx,
         entries=[
-            Entry(transaction_id=tx.id, account_id=bank.id, side=EntrySide.DEBIT, amount=Decimal("300000")),
-            Entry(transaction_id=tx.id, account_id=salary.id, side=EntrySide.CREDIT, amount=Decimal("300000")),
+            Entry(
+                transaction_id=tx.id,
+                account_id=bank.id,
+                side=EntrySide.DEBIT,
+                amount=Decimal("300000"),
+            ),
+            Entry(
+                transaction_id=tx.id,
+                account_id=salary.id,
+                side=EntrySide.CREDIT,
+                amount=Decimal("300000"),
+            ),
         ],
     )
 
 
 def test_account_roundtrip(session: Session) -> None:
     repo = SqlAlchemyAccountRepository(session)
-    bank = Account(name="銀行", type=AccountType.ASSET, initial_balance=Decimal("12345.67"))
+    bank = Account(
+        name="銀行", type=AccountType.ASSET, initial_balance=Decimal("12345.67")
+    )
     repo.add(bank)
     loaded = repo.get(bank.id)
     assert loaded == bank  # Decimal 精度も保持される
@@ -92,12 +104,16 @@ def test_journal_roundtrip(session: Session) -> None:
     loaded = journals.get(journal.transaction.id)
     assert loaded is not None
     assert loaded.transaction == journal.transaction
-    assert sorted(loaded.entries, key=lambda e: e.amount) == sorted(journal.entries, key=lambda e: e.amount)
+    assert sorted(loaded.entries, key=lambda e: e.amount) == sorted(
+        journal.entries, key=lambda e: e.amount
+    )
 
 
 def test_service_record_and_balance(session: Session) -> None:
     svc = _service(session)
-    bank = Account(name="銀行", type=AccountType.ASSET, initial_balance=Decimal("10000"))
+    bank = Account(
+        name="銀行", type=AccountType.ASSET, initial_balance=Decimal("10000")
+    )
     salary = Account(name="給与収入", type=AccountType.REVENUE)
     svc.open_account(bank)
     svc.open_account(salary)
@@ -118,14 +134,28 @@ def test_service_unknown_account_rejected(session: Session) -> None:
 
 def test_service_reconcile_latest_snapshot(session: Session) -> None:
     svc = _service(session)
-    bank = Account(name="銀行", type=AccountType.ASSET, initial_balance=Decimal("10000"))
+    bank = Account(
+        name="銀行", type=AccountType.ASSET, initial_balance=Decimal("10000")
+    )
     salary = Account(name="給与収入", type=AccountType.REVENUE)
     svc.open_account(bank)
     svc.open_account(salary)
     svc.record_journal(_salary_journal(bank, salary))
 
-    svc.record_snapshot(Snapshot(account_id=bank.id, measured_balance=Decimal("100"), measured_at=datetime(2026, 6, 1, 9, 0)))
-    svc.record_snapshot(Snapshot(account_id=bank.id, measured_balance=Decimal("309000"), measured_at=datetime(2026, 6, 25, 18, 0)))
+    svc.record_snapshot(
+        Snapshot(
+            account_id=bank.id,
+            measured_balance=Decimal("100"),
+            measured_at=datetime(2026, 6, 1, 9, 0),
+        )
+    )
+    svc.record_snapshot(
+        Snapshot(
+            account_id=bank.id,
+            measured_balance=Decimal("309000"),
+            measured_at=datetime(2026, 6, 25, 18, 0),
+        )
+    )
 
     r = svc.reconcile_account(bank.id)
     assert r.book_balance == Decimal("310000")
